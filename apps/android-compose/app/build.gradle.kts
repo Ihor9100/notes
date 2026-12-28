@@ -15,7 +15,8 @@ android {
     defaultConfig {
         applicationId = "io.github.ihor9100.notes.compose"
         minSdk = 26
-        targetSdk = 37
+        // From 37, Android blocks local network access, and so the Firebase emulators, without a permission.
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
