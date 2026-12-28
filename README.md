@@ -21,4 +21,11 @@ The same small notes app, built once per mobile technology, with Firebase as the
 
 The original Android app, before any changes, is at the Git tag `views-original-2022`.
 
-`apps/android-views` still uses its 2022 build setup (Gradle 7.2, Android SDK 31), which does not run on current Java versions. Updating it is part of moving the app to the spec.
+## Building `apps/android-views`
+
+Needs Java 17 or newer (tested with 26) and Android SDK 36.
+
+```bash
+cd apps/android-views
+./gradlew assembleDebug testDebugUnitTest lintDebug
+```

@@ -86,7 +86,7 @@ class EditFragment : Fragment(R.layout.fragment_edit) {
 
     private fun setListInAutoCompleteText(list: List<String>) {
         val mArrayAdapter =
-            ArrayAdapter(requireContext(), R.layout.support_simple_spinner_dropdown_item, list);
+            ArrayAdapter(requireContext(), androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, list);
         viewBinding.autoCompleteTextViewEditScreen.setAdapter(mArrayAdapter);
 
         list.find { noteUi.group == it }?.let {

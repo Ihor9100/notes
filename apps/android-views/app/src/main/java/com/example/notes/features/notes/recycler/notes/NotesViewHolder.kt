@@ -34,8 +34,8 @@ class NotesViewHolder(
     fun bind(noteUi: NoteUi) {
         val cardBackgroundColor =
             when (itemNotesBinding.root.resources?.configuration?.uiMode?.and(Configuration.UI_MODE_NIGHT_MASK)) {
-                Configuration.UI_MODE_NIGHT_YES -> R.color.cardview_dark_background
-                Configuration.UI_MODE_NIGHT_NO -> R.color.cardview_light_background
+                Configuration.UI_MODE_NIGHT_YES -> androidx.cardview.R.color.cardview_dark_background
+                Configuration.UI_MODE_NIGHT_NO -> androidx.cardview.R.color.cardview_light_background
                 Configuration.UI_MODE_NIGHT_UNDEFINED -> R.color.blue
                 else -> throw IllegalStateException()
             }

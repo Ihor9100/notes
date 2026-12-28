@@ -20,7 +20,7 @@ class NotesRepositoryImpTest {
     fun get_note_without_error() {
 
         val noteDao = mockk<NoteDao>{
-            every { getNoteById(ID_NOTE) } returns Single.error(DataBaseError())
+            every { getNoteById(ID_NOTE) } returns Single.just(noteEntity)
         }
 
         val notesRepositoryImp = NotesRepositoryImp(noteDao)
@@ -34,10 +34,8 @@ class NotesRepositoryImpTest {
 
         private const val ID_NOTE = 1
 
-        val noteEntity = NoteEntity("", "", 0, 0, Date(), "").apply {
+        val noteEntity = NoteEntity("", "", 0, 0, Date(), Date(), "").apply {
             id = ID_NOTE
         }
     }
 }
-
-class DataBaseError : Exception()

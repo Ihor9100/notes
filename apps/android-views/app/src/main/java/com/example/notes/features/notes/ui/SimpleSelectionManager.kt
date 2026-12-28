@@ -15,7 +15,7 @@ class SimpleSelectionManager(private val notesAdapter: NotesAdapter) : Selection
     }
 
     override fun unselect(noteUi: NoteUi) {
-        selectedItems.removeIf { it.id == noteUi.id }
+        selectedItems.removeAll { it.id == noteUi.id }
         notesAdapter.submitList(notesAdapter.currentList.map {
             if (noteUi.id == it.id) it.copy(isFocusable = false) else it
         })
