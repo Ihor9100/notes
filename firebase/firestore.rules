@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anything not matched here is denied.
+    match /users/{uid}/notes/{noteId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function isValidNote() {
+        let note = request.resource.data;
+        let fields = ['title', 'text', 'createdAt', 'updatedAt'];
+        return note.keys().hasAll(fields)
+          && note.keys().hasOnly(fields)
+          && note.title is string && note.title.size() <= 200
+          && note.text is string && note.text.size() <= 20000
+          && note.updatedAt == request.time;
+      }
+
+      allow read, delete: if isOwner();
+      allow create: if isOwner() && isValidNote()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner() && isValidNote()
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+  }
+}
