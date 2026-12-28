@@ -75,6 +75,7 @@ class SelectionClickCommand(
 
     private fun onDeleteNotesAction() {
         notesViewModel.deleteNotes(selectionManager.getAllSelectedItems())
+        onCancelButtonActions()
     }
 
     private fun setupItemsVisibility(isVisible: Boolean) {

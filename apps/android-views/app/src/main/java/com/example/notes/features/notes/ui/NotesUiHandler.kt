@@ -19,6 +19,7 @@ class NotesUiHandler(
                 Log.d("lol", "handle: NotesUiHandler ${state.notes}")
             }
             is State.Error -> {
+                notesAdapter.submitList(emptyList())
                 fragmentNotesBinding.emptyListItem.EmptyListTextView.text = state.errorText
                 fragmentNotesBinding.emptyListItem.root.visibility = View.VISIBLE
             }
