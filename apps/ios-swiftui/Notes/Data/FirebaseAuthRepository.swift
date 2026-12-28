@@ -11,15 +11,8 @@ final class FirebaseAuthRepository: AuthRepository {
 
     var currentUserID: String? { auth.currentUser?.uid }
 
-    func userIDs() -> AsyncStream<String?> {
-        let auth = auth
-        return AsyncStream { continuation in
-            let handle = auth.addStateDidChangeListener { _, user in
-                continuation.yield(user?.uid)
-            }
-            nonisolated(unsafe) let listener = handle
-            continuation.onTermination = { _ in auth.removeStateDidChangeListener(listener) }
-        }
+    func userIDs() -> any AsyncSequence<String?, Never> {
+        auth.authStateChanges.map { $0?.uid }
     }
 
     func signIn(email: String, password: String) async throws(AuthError) {

@@ -13,21 +13,12 @@ final class FirestoreNotesRepository: NotesRepository {
         self.firestore = firestore
     }
 
-    func notes() -> AsyncThrowingStream<[Note], Error> {
+    func notes() -> any AsyncSequence<[Note], any Error> {
         guard let collection else { return AsyncThrowingStream { $0.finish() } }
-        return AsyncThrowingStream { continuation in
-            let registration = collection
-                .order(by: Field.updatedAt, descending: true)
-                .addSnapshotListener { snapshot, error in
-                    if let snapshot {
-                        continuation.yield(snapshot.documents.map(Note.init))
-                    } else {
-                        continuation.finish(throwing: error)
-                    }
-                }
-            nonisolated(unsafe) let listener = registration
-            continuation.onTermination = { _ in listener.remove() }
-        }
+        return collection
+            .order(by: Field.updatedAt, descending: true)
+            .snapshots
+            .map { $0.documents.map(Note.init) }
     }
 
     func writeErrors() -> AsyncStream<Void> {
@@ -76,14 +67,14 @@ final class FirestoreNotesRepository: NotesRepository {
     }
 }
 
-private enum Field {
+nonisolated private enum Field {
     static let title = "title"
     static let text = "text"
     static let createdAt = "createdAt"
     static let updatedAt = "updatedAt"
 }
 
-private extension Note {
+nonisolated private extension Note {
     init(document: QueryDocumentSnapshot) {
         // The server's time is unknown until a write syncs, so use the local estimate.
         let data = document.data(with: .estimate)

@@ -14,12 +14,8 @@ final class NotesFlowTests: XCTestCase {
     }
 
     func testSignInCreateNoteAndSeeItInTheList() async throws {
-        app.launch()
-        // The keychain can keep a user signed in from an earlier run.
-        if app.buttons["Sign out"].waitForExistence(timeout: 2) { app.buttons["Sign out"].tap() }
-
-        type(email, into: app.textFields["Email"])
-        type(password, into: app.secureTextFields["Password"])
+        launchSignedOut()
+        fillInCredentials()
         tap("Sign in")
         tap("Add note", untilVisible: app.textFields["Title"])
         type("Shopping", into: app.textFields["Title"])
@@ -31,6 +27,60 @@ final class NotesFlowTests: XCTestCase {
         XCTAssertTrue(row.label.contains("Milk and bread"))
         // The list also shows notes that are only saved on the phone, so ask the server too.
         try await assertServerHasNote(titled: "Shopping")
+    }
+
+    func testScreensAreAccessible() throws {
+        try auditEveryScreen()
+    }
+
+    func testScreensAreAccessibleWithTheLargestText() throws {
+        app.launchArguments = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        try auditEveryScreen()
+    }
+
+    /// Runs Apple's own accessibility checks, such as contrast, labels, cut-off text and tap areas.
+    private func auditEveryScreen() throws {
+        continueAfterFailure = true
+        launchSignedOut()
+        try audit()
+        fillInCredentials()
+        tap("Sign in")
+        // The prompt appears a few seconds later and would cover the screens being checked.
+        _ = app.buttons["Not Now"].waitForExistence(timeout: 8)
+        dismissSavePasswordPrompt()
+        tap("Add note", untilVisible: app.textFields["Title"])
+        try audit()
+        type("Shopping", into: app.textFields["Title"])
+        type("Milk and bread", into: app.descendants(matching: .any)["Text"].firstMatch)
+        tap("Save")
+        XCTAssertTrue(app.buttons["Add note"].waitForExistence(timeout: 10))
+        try audit()
+    }
+
+    private func audit() throws {
+        // iOS decides how toolbar and disabled buttons look, so their contrast and size are not ours to fix.
+        let disabled = app.buttons.matching(NSPredicate(format: "isEnabled == false")).allElementsBoundByIndex.map(\.label)
+        let toolbar = app.navigationBars.buttons.allElementsBoundByIndex.map(\.label)
+        try app.performAccessibilityAudit { issue in
+            if [.contrast, .dynamicType].contains(issue.auditType) {
+                // With large text, the audit reports a disabled button without naming it.
+                guard let element = issue.element else { return !disabled.isEmpty }
+                if (disabled + toolbar).contains(element.label) { return true }
+            }
+            XCTFail("\(issue.compactDescription): \(issue.element?.debugDescription.prefix(300) ?? "unknown element")")
+            return true
+        }
+    }
+
+    private func launchSignedOut() {
+        app.launch()
+        // The keychain can keep a user signed in from an earlier run.
+        if app.buttons["Sign out"].waitForExistence(timeout: 2) { app.buttons["Sign out"].tap() }
+    }
+
+    private func fillInCredentials() {
+        type(email, into: app.textFields["Email"])
+        type(password, into: app.secureTextFields["Password"])
     }
 
     /// Uses the emulator directly, because iOS covers the sign-up form with its own password suggestion.

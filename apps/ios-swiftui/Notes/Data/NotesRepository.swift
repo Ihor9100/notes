@@ -1,6 +1,6 @@
 import Foundation
 
-struct Note: Identifiable, Hashable {
+nonisolated struct Note: Identifiable, Hashable {
     static let maxTitleLength = 200
     static let maxTextLength = 20_000
 
@@ -16,7 +16,7 @@ struct Note: Identifiable, Hashable {
 /// If the server later rejects one, `writeErrors()` emits.
 protocol NotesRepository {
     /// All notes, most recently updated first, followed by every change.
-    func notes() -> AsyncThrowingStream<[Note], Error>
+    func notes() -> any AsyncSequence<[Note], any Error>
     func writeErrors() -> AsyncStream<Void>
 
     func create(title: String, text: String)

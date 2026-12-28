@@ -6,7 +6,7 @@ Fill in one column when each app meets the [spec](SPEC.md).
 
 | | android-views | android-compose | ios-swiftui | kmp | cmp | flutter | react-native |
 |---|---|---|---|---|---|---|---|
-| Lines of code, without tests | | 1,091 | 583 | | | | |
+| Lines of code, without tests | | 1,091 | 585 | | | | |
 | Direct dependencies | | 10 | 2 | | | | |
 | Android release size | | 3.0 MB | n/a | | | | |
 | iOS release size | n/a | n/a | 5.5 MB | | | | |
@@ -58,9 +58,9 @@ Copy this block for each app.
 - **Navigation:** the editor is a sheet over the list. Signing in or out swaps the root view.
 - **Firebase setup:** official SDK through Swift Package Manager, compiled from source. Firestore's `useEmulator` leaves encryption on, so it must be turned off by hand. Without that, notes look saved but never leave the phone.
 - **Error handling:** Firebase errors map to a small enum, and Swift's typed `throws` makes the compiler check it. A refused connection has its own error code, unlike on Android.
-- **Testing:** model tests run in under a second. The full-flow test has to work around iOS's own password prompts.
+- **Testing:** model tests run in under a second. The UI tests have to work around iOS's own password prompts. Xcode can check accessibility automatically in a UI test.
 - **Native feel:** standard controls bring the system look, dark mode, landscape, and password suggestions and saving.
-- **Tooling and debugging:** Swift 6 checks thread safety at compile time, which takes extra work with Firebase's callbacks.
+- **Tooling and debugging:** Swift 6 checks thread safety at compile time. Firebase's own async sequences pass those checks, while wrapping its callbacks by hand needed exceptions.
 - **Liked:**
 - **Annoying:**
 - **Would I choose it again, and for what?**

@@ -15,6 +15,7 @@ struct AuthView: View {
             Form {
                 Section {
                     TextField("Email", text: $model.email)
+                        .accessibilityLabel("Email")
                         .textContentType(.username)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
@@ -23,13 +24,14 @@ struct AuthView: View {
                         .submitLabel(.next)
                         .onSubmit { focus = .password }
                     SecureField("Password", text: $model.password)
+                        .accessibilityLabel("Password")
                         .textContentType(model.isSignUp ? .newPassword : .password)
                         .focused($focus, equals: .password)
                         .submitLabel(.go)
                         .onSubmit(submit)
                 } footer: {
                     if let error = model.error {
-                        Text(error.message).foregroundStyle(.red)
+                        ErrorMessage(message: error.message)
                     }
                 }
                 Section {
@@ -60,7 +62,7 @@ struct AuthView: View {
 }
 
 private extension AuthError {
-    var message: LocalizedStringKey {
+    var message: LocalizedStringResource {
         switch self {
         case .invalidEmail: "That email address is not valid."
         case .wrongCredentials: "Wrong email or password."

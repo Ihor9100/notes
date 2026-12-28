@@ -14,13 +14,17 @@ Then open `Notes.xcodeproj` in Xcode and run the app on an iPhone simulator. Deb
 
 ## Test it
 
-Press ⌘U in Xcode. The unit tests use fake repositories. The full-flow test needs the emulators running.
+Press ⌘U in Xcode. The unit tests use fake repositories. The UI tests need the emulators running: one covers the full flow, and two run Apple's accessibility audit on every screen, at the normal and the largest text size.
 
 ## Structure
 
 - `Data/`: repository protocols and their Firebase versions. Nothing else uses Firebase, apart from setup.
 - `Auth/`, `NotesList/`, `Editor/`: one folder per screen, each with a model and a view.
 - `NotesApp`: connects Firebase and creates the repositories.
+
+## Translations
+
+All texts are in `Notes/Localizable.xcstrings`, in English only for now. Open it in Xcode to add a language. Xcode adds new texts from the code when it builds.
 
 ## Release builds
 

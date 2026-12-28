@@ -66,23 +66,27 @@ struct NotesListView: View {
 }
 
 private struct NoteRow: View {
+    /// The standard secondary colour is too faint for small text.
+    private static let detailColor = Color.primary.opacity(0.7)
+
     let note: Note
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(note.title.isBlank ? String(localized: "Untitled") : note.title)
                 .font(.headline)
                 .foregroundStyle(Color.primary)
-                .lineLimit(1)
+                .lineLimit(textSize.isAccessibilitySize ? 3 : 1)
             if !note.text.isBlank {
                 Text(note.text.trimmingCharacters(in: .whitespacesAndNewlines))
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondary)
-                    .lineLimit(2)
+                    .foregroundStyle(Self.detailColor)
+                    .lineLimit(textSize.isAccessibilitySize ? 4 : 2)
             }
             Text(note.updatedAt, format: .dateTime.day().month().year().hour().minute())
                 .font(.caption)
-                .foregroundStyle(Color.secondary)
+                .foregroundStyle(Self.detailColor)
         }
     }
 }

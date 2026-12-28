@@ -8,7 +8,7 @@ final class FakeAuthRepository: AuthRepository {
     /// Runs while a request is in progress.
     var duringRequest: () async -> Void = {}
 
-    func userIDs() -> AsyncStream<String?> { AsyncStream { $0.yield(currentUserID) } }
+    func userIDs() -> any AsyncSequence<String?, Never> { AsyncStream { $0.yield(currentUserID) } }
     func signIn(email: String, password: String) async throws(AuthError) { try await request("signIn \(email)") }
     func signUp(email: String, password: String) async throws(AuthError) { try await request("signUp \(email)") }
     func signOut() { currentUserID = nil }
@@ -28,7 +28,7 @@ final class FakeNotesRepository: NotesRepository {
 
     init(_ notes: Note...) { stored = notes }
 
-    func notes() -> AsyncThrowingStream<[Note], Error> {
+    func notes() -> any AsyncSequence<[Note], any Error> {
         AsyncThrowingStream {
             if readError == nil { $0.yield(stored) }
             $0.finish(throwing: readError)

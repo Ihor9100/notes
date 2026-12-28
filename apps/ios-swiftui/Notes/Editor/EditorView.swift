@@ -15,17 +15,19 @@ struct EditorView: View {
             Form {
                 Section {
                     TextField("Title", text: $model.title)
+                        .accessibilityLabel("Title")
                 } footer: {
                     if model.isTitleTooLong {
-                        LengthMessage(value: model.title, limit: Note.maxTitleLength)
+                        ErrorMessage(value: model.title, limit: Note.maxTitleLength)
                     }
                 }
                 Section {
                     TextField("Text", text: $model.text, axis: .vertical)
+                        .accessibilityLabel("Text")
                         .lineLimit(8...)
                 } footer: {
                     if model.isTextTooLong {
-                        LengthMessage(value: model.text, limit: Note.maxTextLength)
+                        ErrorMessage(value: model.text, limit: Note.maxTextLength)
                     }
                 }
                 if !model.isNew {
@@ -59,12 +61,9 @@ struct EditorView: View {
     }
 }
 
-private struct LengthMessage: View {
-    let value: String
-    let limit: Int
-
-    var body: some View {
-        Text("\(value.storedLength) of \(limit) characters").foregroundStyle(.red)
+private extension ErrorMessage {
+    init(value: String, limit: Int) {
+        self.init(message: "\(value.storedLength) of \(limit) characters")
     }
 }
 
