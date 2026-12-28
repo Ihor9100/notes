@@ -1,0 +1,112 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld of %lld characters" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld characters"
+          }
+        }
+      }
+    },
+    "A change could not be saved." : {
+
+    },
+    "Add note" : {
+
+    },
+    "An account with this email already exists." : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Could not load your notes." : {
+
+    },
+    "Could not open this note." : {
+
+    },
+    "Create account" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete note" : {
+
+    },
+    "Delete this note?" : {
+
+    },
+    "Discard" : {
+
+    },
+    "Discard your changes?" : {
+
+    },
+    "Edit note" : {
+
+    },
+    "Email" : {
+
+    },
+    "Have an account? Sign in" : {
+
+    },
+    "New here? Create an account" : {
+
+    },
+    "New note" : {
+
+    },
+    "No connection. Check your internet and try again." : {
+
+    },
+    "No notes yet" : {
+
+    },
+    "Notes" : {
+
+    },
+    "Password" : {
+
+    },
+    "Save" : {
+
+    },
+    "Sign in" : {
+
+    },
+    "Sign out" : {
+
+    },
+    "Something went wrong. Please try again." : {
+
+    },
+    "Text" : {
+
+    },
+    "That email address is not valid." : {
+
+    },
+    "Title" : {
+
+    },
+    "Try again" : {
+
+    },
+    "Untitled" : {
+
+    },
+    "Use a password with at least 6 characters." : {
+
+    },
+    "Wrong email or password." : {
+
+    }
+  },
+  "version" : "1.0"
+}

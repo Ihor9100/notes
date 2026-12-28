@@ -7,7 +7,7 @@ The same small notes app, built once per mobile technology, with Firebase as the
 | [`apps/android-views`](apps/android-views) | Kotlin, XML layouts, Fragments, Dagger, Room | Original 2022 app; not yet on the spec |
 | [`apps/android-compose`](apps/android-compose) | Kotlin, Jetpack Compose | Meets the spec, against the local Firebase emulators |
 | [`apps/ios-swiftui`](apps/ios-swiftui) | Swift, SwiftUI | Meets the spec, against the local Firebase emulators |
-| `apps/kmp` | Shared Kotlin logic, Compose on Android, SwiftUI on iOS | Planned |
+| [`apps/kmp`](apps/kmp) | Shared Kotlin logic, Compose on Android, SwiftUI on iOS | Meets the spec, against the local Firebase emulators |
 | `apps/cmp` | Shared Kotlin logic and shared Compose UI | Planned |
 | `apps/flutter` | Dart, Flutter | Planned |
 | `apps/react-native` | TypeScript, React Native, Expo | Planned |
