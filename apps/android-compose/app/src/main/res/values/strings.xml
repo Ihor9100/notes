@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">Notes Compose</string>
+
+    <string name="sign_in">Sign in</string>
+    <string name="sign_up">Create account</string>
+    <string name="switch_to_sign_up">New here? Create an account</string>
+    <string name="switch_to_sign_in">Have an account? Sign in</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="error_invalid_email">That email address is not valid.</string>
+    <string name="error_wrong_credentials">Wrong email or password.</string>
+    <string name="error_email_in_use">An account with this email already exists.</string>
+    <string name="error_weak_password">Use a password with at least 6 characters.</string>
+    <string name="error_no_connection">No connection. Check your internet and try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+
+    <string name="notes">Notes</string>
+    <string name="no_notes">No notes yet</string>
+    <string name="notes_error">Could not load your notes.</string>
+    <string name="write_error">A change could not be saved.</string>
+    <string name="retry">Try again</string>
+    <string name="add_note">Add note</string>
+    <string name="sign_out">Sign out</string>
+    <string name="untitled">Untitled</string>
+
+    <string name="new_note">New note</string>
+    <string name="edit_note">Edit note</string>
+    <string name="title">Title</string>
+    <string name="text">Text</string>
+    <string name="save">Save</string>
+    <string name="back">Back</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="discard">Discard</string>
+    <string name="delete_question">Delete this note?</string>
+    <string name="discard_question">Discard your changes?</string>
+    <string name="note_error">Could not open this note.</string>
+    <string name="length_limit">%1$d of %2$d characters</string>
+</resources>
