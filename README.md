@@ -4,13 +4,13 @@ The same small notes app, built once per mobile technology, with Firebase as the
 
 | App | Stack | Status |
 |---|---|---|
-| [`apps/android-views`](apps/android-views) | Kotlin, XML layouts, Fragments, Dagger, Room | Original 2022 app; not yet on the spec |
+| [`apps/android-views`](apps/android-views) | Kotlin, XML layouts, Fragments, Dagger, Room | Original 2022 app, kept as it was, without Firebase |
 | [`apps/android-compose`](apps/android-compose) | Kotlin, Jetpack Compose | Meets the spec, against the local Firebase emulators |
 | [`apps/ios-swiftui`](apps/ios-swiftui) | Swift, SwiftUI | Meets the spec, against the local Firebase emulators |
 | [`apps/kmp`](apps/kmp) | Shared Kotlin logic, Compose on Android, SwiftUI on iOS | Meets the spec, against the local Firebase emulators |
 | [`apps/cmp`](apps/cmp) | Shared Kotlin logic and shared Compose UI | Meets the spec, against the local Firebase emulators |
-| `apps/flutter` | Dart, Flutter | Planned |
-| `apps/react-native` | TypeScript, React Native, Expo | Planned |
+| [`apps/flutter`](apps/flutter) | Dart, Flutter | Meets the spec, against the local Firebase emulators |
+| [`apps/react-native`](apps/react-native) | TypeScript, React Native, Expo | Meets the spec, against the local Firebase emulators |
 
 ## Rules
 
