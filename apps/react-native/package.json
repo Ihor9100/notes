@@ -1,0 +1,56 @@
+{
+  "name": "notes-react-native",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start --port 8082",
+    "android": "expo run:android --port 8082",
+    "ios": "expo run:ios --port 8082",
+    "check": "tsc --noEmit && expo lint --max-warnings 0",
+    "test": "jest",
+    "lint": "expo lint",
+    "test:android": "PLATFORM=android node --test e2e/notes-flow.test.mts",
+    "test:ios": "PLATFORM=ios node --test e2e/notes-flow.test.mts"
+  },
+  "dependencies": {
+    "@react-native-firebase/app": "27.2.0",
+    "@react-native-firebase/auth": "27.2.0",
+    "@react-native-firebase/firestore": "27.2.0",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.2.0",
+    "@types/jest": "30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.0",
+    "appium": "^4.1.0",
+    "appium-uiautomator2-driver": "^10.13.0",
+    "appium-xcuitest-driver": "^13.16.1",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "expo-build-properties": "~58.0.12",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18",
+    "test-renderer": "^1.3.4",
+    "typescript": "~6.0.3",
+    "webdriverio": "^10.2.0"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "roots": [
+      "<rootDir>/src"
+    ]
+  },
+  "overrides": {
+    "react-dom": "19.3.0"
+  }
+}
